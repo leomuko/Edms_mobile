@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_home">Home</string>
+    <string name="tab_documents">Documents</string>
+    <string name="tab_inbox">Inbox</string>
+    <string name="tab_work">Work</string>
+    <string name="tab_more">More</string>
+    <plurals name="tab_home_description">
+        <item quantity="one">Home, %1$d item needs your action</item>
+        <item quantity="other">Home, %1$d items need your action</item>
+    </plurals>
+    <plurals name="tab_inbox_description">
+        <item quantity="one">Inbox, %1$d unread</item>
+        <item quantity="other">Inbox, %1$d unread</item>
+    </plurals>
+    <plurals name="tab_work_description">
+        <item quantity="one">Work, %1$d workflow waiting for you</item>
+        <item quantity="other">Work, %1$d workflows waiting for you</item>
+    </plurals>
+
+    <string name="work_title">Work</string>
+    <string name="work_pane_workflows">Workflows</string>
+    <string name="work_pane_tasks">Tasks</string>
+
+    <string name="placeholder_not_built">Not built yet</string>
+    <string name="placeholder_back">Back</string>
+</resources>

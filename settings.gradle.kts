@@ -31,6 +31,8 @@ dependencyResolutionManagement {
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
+include(":shared")
+
 include(":core:common")
 include(":core:domain")
 include(":core:data-fake")
