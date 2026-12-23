@@ -1,0 +1,166 @@
+<resources>
+    <!-- Overview -->
+    <string name="websignin_overview_title">Web sign-in</string>
+    <string name="websignin_overview_off_title">Approve web sign-ins from this phone</string>
+    <string name="websignin_overview_off_intro">When someone signs in to EDMS+ on a computer, you confirm it here first. Your password alone is no longer enough.</string>
+    <string name="websignin_overview_off_step1">On the web, open Settings, then Security, then Set up the EDMS+ app.</string>
+    <string name="websignin_overview_off_step2">Scan the code with this phone, or type the setup code.</string>
+    <string name="websignin_overview_off_step3">Confirm with your screen lock, then save your backup codes.</string>
+    <string name="websignin_overview_set_up">Set up</string>
+    <string name="websignin_overview_on">On</string>
+    <string name="websignin_overview_since">Set up on %1$s</string>
+    <string name="websignin_overview_phone">This phone</string>
+    <string name="websignin_overview_offline_code">Show offline code</string>
+    <string name="websignin_overview_devices">Devices</string>
+    <plurals name="websignin_overview_devices_count">
+        <item quantity="one">%1$d device</item>
+        <item quantity="other">%1$d devices</item>
+    </plurals>
+    <string name="websignin_overview_backup_codes">Backup codes</string>
+    <string name="websignin_overview_history">Recent sign-ins</string>
+    <string name="websignin_overview_turn_off">Turn off web sign-in</string>
+    <string name="websignin_overview_turn_off_title">Turn off web sign-in?</string>
+    <string name="websignin_overview_turn_off_message">This phone will stop approving sign-ins and its backup codes will stop working. You can set it up again later.</string>
+    <string name="websignin_overview_turn_off_confirm">Turn off</string>
+
+    <!-- Set up -->
+    <string name="websignin_setup_title">Set up web sign-in</string>
+    <string name="websignin_setup_step">Step %1$d of %2$d</string>
+    <string name="websignin_setup_instruction_title">Start on the web</string>
+    <string name="websignin_setup_instruction_intro">You need a computer signed in to EDMS+.</string>
+    <string name="websignin_setup_instruction_step1">Open Settings on the web.</string>
+    <string name="websignin_setup_instruction_step2">Go to Security.</string>
+    <string name="websignin_setup_instruction_step3">Choose Set up the EDMS+ app. A QR code and a setup code appear.</string>
+    <string name="websignin_setup_continue">Continue</string>
+    <string name="websignin_setup_no_lock_title">Set a screen lock first</string>
+    <string name="websignin_setup_no_lock_message">Web sign-in needs a PIN, pattern, password or fingerprint on this phone, so only you can approve. Set one in your phone settings, then come back.</string>
+    <string name="websignin_setup_check_again">Check again</string>
+    <string name="websignin_setup_code_title">Link this phone</string>
+    <string name="websignin_setup_scan">Scan QR code</string>
+    <string name="websignin_setup_enter_code_hint">Or type the setup code shown on the web.</string>
+    <string name="websignin_setup_code_label">Setup code</string>
+    <string name="websignin_setup_submit">Set up</string>
+    <string name="websignin_setup_code_error_empty">Enter the setup code from the web.</string>
+    <string name="websignin_setup_code_error_invalid">That setup code isn’t valid. Check it on the web and try again.</string>
+    <string name="websignin_setup_error_cancelled">Set-up was not confirmed. Your code is still here: try again.</string>
+    <string name="websignin_setup_error_locked_out">Too many attempts. Wait a moment, then try again.</string>
+    <string name="websignin_setup_error_biometric">We couldn’t confirm it’s you. Try again.</string>
+    <string name="websignin_setup_error_scanner">The scanner isn’t available. Type the setup code instead.</string>
+    <string name="websignin_setup_codes_title">Save your backup codes</string>
+    <string name="websignin_setup_codes_intro">Each code works once if you can’t use this phone. Keep them somewhere safe and private.</string>
+    <string name="websignin_setup_saved">I’ve saved these</string>
+    <string name="websignin_setup_done">Done</string>
+    <string name="websignin_setup_leave_title">Leave without saving?</string>
+    <string name="websignin_setup_leave_message">Web sign-in is already on. You can see these codes again under Backup codes, but you’ll need your screen lock.</string>
+    <string name="websignin_setup_leave_confirm">Leave</string>
+    <string name="websignin_setup_leave_stay">Stay</string>
+
+    <!-- Sign-in request -->
+    <string name="websignin_request_title">Sign-in request</string>
+    <string name="websignin_request_question">Are you trying to sign in?</string>
+    <string name="websignin_request_seconds">%1$d s</string>
+    <plurals name="websignin_request_countdown">
+        <item quantity="one">%1$d second left to answer</item>
+        <item quantity="other">%1$d seconds left to answer</item>
+    </plurals>
+    <string name="websignin_request_browser">Browser</string>
+    <string name="websignin_request_os">System</string>
+    <string name="websignin_request_location">Approximate location</string>
+    <string name="websignin_request_ip">IP address</string>
+    <string name="websignin_request_time">Time</string>
+    <string name="websignin_request_number_label">Enter the number shown on your computer</string>
+    <string name="websignin_request_approve">Approve</string>
+    <string name="websignin_request_not_me">No, it’s not me</string>
+    <plurals name="websignin_request_notice_wrong">
+        <item quantity="one">That number doesn’t match. %1$d try left.</item>
+        <item quantity="other">That number doesn’t match. %1$d tries left.</item>
+    </plurals>
+    <string name="websignin_request_notice_cancelled">Not approved yet. Your number is still entered: tap Approve to try again.</string>
+    <string name="websignin_request_notice_locked_out">Too many attempts. Wait a moment, then tap Approve again.</string>
+    <string name="websignin_request_notice_biometric">We couldn’t confirm it’s you. Tap Approve to try again.</string>
+    <string name="websignin_request_no_lock_title">Screen lock needed</string>
+    <string name="websignin_request_no_lock_message">Set a PIN, pattern, password or fingerprint on this phone to approve sign-ins.</string>
+    <string name="websignin_request_check_again">Check again</string>
+    <string name="websignin_request_deny_sheet_title">Not you?</string>
+    <string name="websignin_request_deny_sheet_message">Deny the request, or report it if you think someone else has your password.</string>
+    <string name="websignin_request_just_deny">Just deny</string>
+    <string name="websignin_request_deny_report">Deny and report</string>
+    <string name="websignin_request_load_failed">We couldn’t open this request</string>
+
+    <!-- How a request ended -->
+    <string name="websignin_ended_approved_title">You’re signed in on the web</string>
+    <string name="websignin_ended_approved_message">You can go back to your computer.</string>
+    <string name="websignin_ended_denied_title">Sign-in denied</string>
+    <string name="websignin_ended_denied_message">Nobody was signed in.</string>
+    <string name="websignin_ended_reported_title">Sign-in reported</string>
+    <string name="websignin_ended_reported_message">Nobody was signed in, and we noted it as suspicious.</string>
+    <string name="websignin_ended_reported_advice">Someone may know your password. Change it now.</string>
+    <string name="websignin_ended_change_password">Change password</string>
+    <string name="websignin_ended_cancelled_title">Request cancelled</string>
+    <string name="websignin_ended_cancelled_message">Too many wrong numbers. Start the sign-in again on your computer.</string>
+    <string name="websignin_ended_expired_title">This request expired</string>
+    <string name="websignin_ended_expired_message">Requests last 60 seconds. Start the sign-in again on your computer.</string>
+    <string name="websignin_ended_done">Done</string>
+
+    <!-- Offline code -->
+    <string name="websignin_offline_title">Offline code</string>
+    <string name="websignin_offline_intro">Use this code to sign in on the web when this phone has no signal.</string>
+    <string name="websignin_offline_spoken">Code %1$s</string>
+    <plurals name="websignin_offline_new_code">
+        <item quantity="one">New code in %1$d second</item>
+        <item quantity="other">New code in %1$d seconds</item>
+    </plurals>
+    <string name="websignin_offline_refreshing">Getting the next code</string>
+    <string name="websignin_offline_copy">Copy code</string>
+    <string name="websignin_offline_warning">Never share this code. EDMS+ staff will never ask for it.</string>
+
+    <string name="websignin_offline_not_set_up">This phone is not set up</string>
+    <string name="websignin_offline_not_set_up_message">Set up web sign-in on this phone to get offline codes.</string>
+    <string name="websignin_offline_unverified">We could not check that this phone is set up. The code only works if it is.</string>
+
+    <!-- Devices -->
+    <string name="websignin_devices_title">Devices</string>
+    <string name="websignin_devices_this_phone">This phone</string>
+    <string name="websignin_devices_last_used">Last used %1$s</string>
+    <string name="websignin_devices_remove">Remove</string>
+    <string name="websignin_devices_remove_description">Remove %1$s</string>
+    <string name="websignin_devices_remove_title">Remove %1$s?</string>
+    <string name="websignin_devices_remove_message">It will no longer be able to approve or request sign-ins.</string>
+    <string name="websignin_devices_remove_phone_message">This turns off web sign-in on this phone.</string>
+    <string name="websignin_devices_remove_confirm">Remove</string>
+    <string name="websignin_devices_empty">No devices</string>
+    <string name="websignin_devices_empty_message">Devices you set up for web sign-in appear here.</string>
+
+    <!-- History -->
+    <string name="websignin_history_title">Recent sign-ins</string>
+    <string name="websignin_history_on_os">%1$s on %2$s</string>
+    <string name="websignin_history_approved">Approved</string>
+    <string name="websignin_history_denied">Denied</string>
+    <string name="websignin_history_reported">Reported</string>
+    <string name="websignin_history_expired">Expired</string>
+    <string name="websignin_history_empty">No sign-ins yet</string>
+    <string name="websignin_history_empty_message">Requests you approve, deny or miss will appear here.</string>
+
+    <!-- Backup codes -->
+    <string name="websignin_backup_title">Backup codes</string>
+    <string name="websignin_backup_intro">Each code works once if you can’t use this phone.</string>
+    <string name="websignin_backup_locked_message">Confirm it’s you to see your backup codes.</string>
+    <string name="websignin_backup_reveal">Show codes</string>
+    <string name="websignin_backup_no_lock_title">Screen lock needed</string>
+    <string name="websignin_backup_no_lock_message">Set a PIN, pattern, password or fingerprint on this phone to see your codes.</string>
+    <string name="websignin_backup_check_again">Check again</string>
+    <string name="websignin_backup_copy">Copy</string>
+    <string name="websignin_backup_save">Save as file</string>
+    <string name="websignin_backup_code_used">Used</string>
+
+    <!-- Snackbars -->
+    <string name="websignin_msg_turned_off">Web sign-in turned off</string>
+    <string name="websignin_msg_device_removed">Device removed</string>
+    <string name="websignin_msg_copied">Copied</string>
+    <string name="websignin_msg_saved">Saved to Downloads</string>
+    <string name="websignin_msg_save_failed">Couldn’t save the file</string>
+    <string name="websignin_msg_cancelled">Not confirmed</string>
+    <string name="websignin_msg_no_screen_lock">Set a screen lock on this phone first</string>
+    <string name="websignin_msg_locked_out">Too many attempts. Try again in a moment.</string>
+    <string name="websignin_msg_biometric_failed">We couldn’t confirm it’s you</string>
+</resources>
