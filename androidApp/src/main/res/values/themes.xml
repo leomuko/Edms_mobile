@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Edms" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Shown while the process starts; swaps to Theme.Edms once the first frame is ready. -->
+    <style name="Theme.Edms.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/edms_splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_plus</item>
+        <item name="postSplashScreenTheme">@style/Theme.Edms</item>
+    </style>
+</resources>
