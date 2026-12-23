@@ -8,6 +8,7 @@
     core:domain                Models and repository interfaces for every feature. Pure Kotlin.
     core:data-fake             Dummy implementation of every repository, seed content, DemoController
     core:designsystem          Theme, tokens, fonts, icons, components
+    core:ui                    Domain to component mapping shared by features: people, files, errors, dates, effects
     core:navigation            NavKeys, AppNavigator
     core:platform              Interfaces + actuals: biometrics, file picker, document scanner, QR scanner, PDF renderer, share, clipboard
     feature:auth               Sign-in, register, forgot password, workspace selection
@@ -24,7 +25,7 @@
     feature:demo               Demo controls screen. Only androidApp's demo flavor depends on it.
     build-logic                Convention plugins: edms.kmp.library, edms.kmp.compose, edms.kmp.feature
 
-`feature:*` → `core:common, domain, designsystem, navigation, platform`. `shared` → all features. Only `androidApp` (demo flavor) → `core:data-fake`, `feature:demo`. In Phase 2 a `core:data` module implements the same interfaces with the API and a `prod` flavor uses it, so dummy data can't reach a store build.
+`feature:*` → `core:common, domain, designsystem, navigation, platform, ui`. `shared` → all features. Only `androidApp` (demo flavor) → `core:data-fake`, `feature:demo`. In Phase 2 a `core:data` module implements the same interfaces with the API and a `prod` flavor uses it, so dummy data can't reach a store build.
 
 ## Stack
 
