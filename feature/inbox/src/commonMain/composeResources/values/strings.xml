@@ -1,0 +1,204 @@
+<resources>
+    <!-- Shell -->
+    <string name="inbox_title">Inbox</string>
+    <string name="inbox_tab_memos">Memos</string>
+    <string name="inbox_tab_letters">Letters</string>
+    <string name="inbox_tab_circulars">Circulars</string>
+    <string name="inbox_messages">Messages</string>
+    <plurals name="inbox_messages_unread">
+        <item quantity="one">Messages, %1$d unread</item>
+        <item quantity="other">Messages, %1$d unread</item>
+    </plurals>
+    <string name="inbox_new_memo">New memo</string>
+    <string name="inbox_search_memos">Search memos</string>
+    <string name="inbox_search_letters">Search letters</string>
+    <string name="inbox_search_circulars">Search circulars</string>
+    <string name="inbox_chip_inbox">Inbox</string>
+    <string name="inbox_chip_unread">Unread</string>
+    <string name="inbox_chip_needs_action">Needs action</string>
+    <string name="inbox_chip_sent">Sent</string>
+    <string name="inbox_chip_drafts">Drafts</string>
+    <string name="inbox_chip_in_tray">In-tray</string>
+    <string name="inbox_chip_out_tray">Out-tray</string>
+    <string name="inbox_chip_all">All</string>
+
+    <!-- Lists -->
+    <string name="inbox_unread_state">Unread</string>
+    <string name="inbox_mark_read">Mark read</string>
+    <string name="inbox_mark_unread">Mark unread</string>
+    <string name="inbox_marked_read">Marked as read</string>
+    <string name="inbox_marked_unread">Marked as unread</string>
+    <string name="inbox_has_attachments">Has attachments</string>
+    <string name="inbox_loading_more">Loading more</string>
+    <string name="inbox_acknowledge_by">Acknowledge by %1$s</string>
+    <string name="inbox_acknowledge_by_overdue">Overdue: acknowledge by %1$s</string>
+    <string name="inbox_reply_needed">Reply needed</string>
+    <string name="inbox_reply_by">Reply by %1$s</string>
+    <string name="inbox_reply_by_overdue">Overdue: reply by %1$s</string>
+    <string name="inbox_acknowledge_requested">Acknowledgement requested</string>
+    <string name="inbox_read_progress">%1$d of %2$d read</string>
+    <string name="inbox_sent_to">To %1$s</string>
+    <string name="inbox_sent_to_more">To %1$s and %2$d more</string>
+    <string name="inbox_draft_no_subject">No subject</string>
+    <string name="inbox_draft_no_recipients">No recipients yet</string>
+    <plurals name="inbox_draft_recipients">
+        <item quantity="one">%1$d recipient</item>
+        <item quantity="other">%1$d recipients</item>
+    </plurals>
+    <string name="inbox_letter_from">From %1$s</string>
+    <string name="inbox_letter_to">To %1$s</string>
+    <string name="inbox_letter_expires">Expires %1$s</string>
+    <string name="inbox_letter_expired">Expired %1$s</string>
+
+    <string name="inbox_empty_inbox_title">Your inbox is empty</string>
+    <string name="inbox_empty_inbox_message">Memos sent to you will appear here.</string>
+    <string name="inbox_empty_unread_title">All caught up</string>
+    <string name="inbox_empty_unread_message">Memos you have not opened will appear here.</string>
+    <string name="inbox_empty_needs_action_title">Nothing needs your action</string>
+    <string name="inbox_empty_needs_action_message">Memos that ask you to acknowledge or reply will appear here.</string>
+    <string name="inbox_empty_sent_title">No sent memos</string>
+    <string name="inbox_empty_sent_message">Memos you send will appear here, with who has read them.</string>
+    <string name="inbox_empty_drafts_title">No drafts</string>
+    <string name="inbox_empty_drafts_message">Memos you start writing are saved here automatically.</string>
+    <string name="inbox_empty_letters_title">No letters</string>
+    <string name="inbox_empty_letters_message">Letters registered for you will appear here.</string>
+    <string name="inbox_empty_out_tray_message">Letters your organisation sends out will appear here.</string>
+    <string name="inbox_empty_circulars_title">No circulars</string>
+    <string name="inbox_empty_circulars_message">Announcements sent to everyone will appear here.</string>
+    <string name="inbox_empty_letters_unread_message">Letters you have not opened will appear here.</string>
+    <string name="inbox_empty_circulars_unread_message">Circulars you have not opened will appear here.</string>
+    <string name="inbox_empty_circulars_needs_action_message">Circulars that ask you to acknowledge will appear here.</string>
+    <string name="inbox_empty_search_title">No results</string>
+    <string name="inbox_empty_search_message">Try a different word, or check the spelling.</string>
+
+    <!-- Detail: shared -->
+    <string name="inbox_from">From</string>
+    <string name="inbox_to">To</string>
+    <string name="inbox_cc">Cc</string>
+    <string name="inbox_thru">Thru</string>
+    <string name="inbox_date">Date</string>
+    <string name="inbox_reference">Reference</string>
+    <string name="inbox_attachments">Attachments</string>
+    <string name="inbox_status">Status</string>
+    <string name="inbox_discussion">Discussion</string>
+    <string name="inbox_no_comments">No comments yet. Start the discussion below.</string>
+    <string name="inbox_comment_hint">Add a comment</string>
+    <string name="inbox_comment_send">Send comment</string>
+    <string name="inbox_menu_pdf">View as PDF</string>
+    <string name="inbox_menu_task">Create task from memo</string>
+    <string name="inbox_show_all_recipients">Show all %1$d</string>
+    <string name="inbox_show_fewer_recipients">Show fewer</string>
+    <string name="inbox_acknowledge">Acknowledge</string>
+
+    <!-- Memo detail -->
+    <string name="inbox_memo_title">Memo</string>
+    <string name="inbox_tab_memo">Memo</string>
+    <string name="inbox_tab_recipients">Recipients</string>
+    <string name="inbox_write_response">Write response</string>
+    <string name="inbox_response_title">Your response</string>
+    <string name="inbox_response_hint">Write your response</string>
+    <string name="inbox_response_required">Write a response before sending</string>
+    <string name="inbox_response_send">Send response</string>
+    <string name="inbox_required_acknowledge">Acknowledgement requested</string>
+    <string name="inbox_required_feedback">Response requested</string>
+    <string name="inbox_status_due">Respond by %1$s</string>
+    <string name="inbox_status_overdue">Overdue since %1$s</string>
+    <string name="inbox_status_acknowledged">You acknowledged this on %1$s</string>
+    <string name="inbox_status_responded">You responded on %1$s</string>
+    <string name="inbox_status_read_only">Read on %1$s</string>
+    <string name="inbox_status_sent_progress">%1$d of %2$d read, %3$d acknowledged</string>
+    <string name="inbox_recipient_acknowledged">Acknowledged %1$s</string>
+    <string name="inbox_recipient_responded">Responded %1$s</string>
+    <string name="inbox_recipient_read">Read %1$s</string>
+    <string name="inbox_recipient_pending">Not read yet</string>
+    <string name="inbox_pill_responded">Responded</string>
+    <string name="inbox_pill_acknowledged">Acknowledged</string>
+    <string name="inbox_pill_read">Read</string>
+    <string name="inbox_done_acknowledged">Memo acknowledged</string>
+    <string name="inbox_done_responded">Response sent</string>
+    <string name="inbox_done_comment">Comment added</string>
+    <string name="inbox_priority_low">Low</string>
+    <string name="inbox_priority_normal">Normal</string>
+    <string name="inbox_priority_high">High</string>
+    <string name="inbox_priority_urgent">Urgent</string>
+
+    <!-- Letters and circulars -->
+    <string name="inbox_letter_title">Letter</string>
+    <string name="inbox_circular_title">Circular</string>
+    <string name="inbox_letter_registered_by">Registered by %1$s</string>
+    <string name="inbox_expires">Expires</string>
+    <string name="inbox_letter_acknowledged">You acknowledged this on %1$s</string>
+    <string name="inbox_letter_acknowledge_pending">Acknowledgement requested</string>
+    <string name="inbox_done_letter_acknowledged">Letter acknowledged</string>
+    <string name="inbox_done_circular_acknowledged">Circular acknowledged</string>
+
+    <!-- New memo -->
+    <string name="inbox_new_memo_title">New memo</string>
+    <string name="inbox_field_to">To</string>
+    <string name="inbox_field_cc">Cc</string>
+    <string name="inbox_add_recipients">Add recipients</string>
+    <string name="inbox_add_cc">Add Cc</string>
+    <string name="inbox_remove_recipient">Remove %1$s</string>
+    <string name="inbox_field_subject">Subject</string>
+    <string name="inbox_field_message">Message</string>
+    <string name="inbox_message_helper">Leave a blank line between paragraphs. Start a line with a dash for a bullet.</string>
+    <string name="inbox_add_attachment">Attach EDMS file</string>
+    <string name="inbox_remove_attachment">Remove %1$s</string>
+    <string name="inbox_field_priority">Priority</string>
+    <string name="inbox_field_response">Response needed</string>
+    <string name="inbox_response_none">None</string>
+    <string name="inbox_response_acknowledge">Acknowledge</string>
+    <string name="inbox_response_feedback">Written reply</string>
+    <string name="inbox_hours_label">Respond within (hours)</string>
+    <string name="inbox_hours_helper">From 1 to 720 hours</string>
+    <plurals name="inbox_recipient_total">
+        <item quantity="one">%1$d person will receive this memo</item>
+        <item quantity="other">%1$d people will receive this memo</item>
+    </plurals>
+    <string name="inbox_error_to">Add at least one recipient</string>
+    <string name="inbox_error_subject">Enter a subject</string>
+    <string name="inbox_error_message">Write a message</string>
+    <string name="inbox_error_hours">Enter a number from 1 to 720</string>
+    <string name="inbox_saving">Saving</string>
+    <string name="inbox_saved">Saved</string>
+    <string name="inbox_save_failed">Not saved. Will try again when you change something.</string>
+    <string name="inbox_web_note">Memos that need a signature or approval are created on the web.</string>
+    <string name="inbox_send_memo">Send memo</string>
+    <string name="inbox_discard_draft">Discard draft</string>
+    <plurals name="inbox_send_confirm_title">
+        <item quantity="one">Send to %1$d person?</item>
+        <item quantity="other">Send to %1$d people?</item>
+    </plurals>
+    <string name="inbox_send_confirm_message">"%1$s" will be delivered right away. A sent memo cannot be taken back.</string>
+    <string name="inbox_send_confirm_no_subject">This memo will be delivered right away. A sent memo cannot be taken back.</string>
+    <string name="inbox_send_confirm">Send</string>
+    <string name="inbox_sending">Sending memo</string>
+    <string name="inbox_leave_title">Leave this memo?</string>
+    <string name="inbox_leave_message">Your draft is saved automatically. You can finish it later from Drafts in Memos.</string>
+    <string name="inbox_leave_keep">Keep draft and leave</string>
+    <string name="inbox_leave_stay">Keep editing</string>
+    <string name="inbox_discard_title">Discard this draft?</string>
+    <string name="inbox_discard_message">This memo will be deleted and cannot be brought back.</string>
+    <string name="inbox_discard_confirm">Discard draft</string>
+    <string name="inbox_sent_title">Memo sent</string>
+    <plurals name="inbox_sent_message">
+        <item quantity="one">Delivered to %1$d person.</item>
+        <item quantity="other">Delivered to %1$d people.</item>
+    </plurals>
+    <string name="inbox_sent_view">View memo</string>
+    <string name="inbox_sent_done">Done</string>
+    <string name="inbox_picker_recipients_title">Choose recipients</string>
+    <string name="inbox_picker_cc_title">Choose people to copy</string>
+    <string name="inbox_picker_done">Done</string>
+    <string name="inbox_picker_in_other_list">Already added in %1$s</string>
+    <string name="inbox_attach_from_device">Choose from this device</string>
+    <string name="inbox_attach_from_device_note">Files from this device are saved to Documents first.</string>
+    <string name="inbox_uploading">Uploading %1$s</string>
+    <string name="inbox_picker_unavailable">No file picker is available on this device</string>
+    <string name="inbox_draft_saved">Draft saved</string>
+    <string name="inbox_attachments_title">Attach EDMS files</string>
+    <string name="inbox_attachments_search">Search your files</string>
+    <string name="inbox_attachments_recent">Recent files</string>
+    <string name="inbox_attachments_empty">No files found</string>
+    <string name="inbox_attachments_empty_message">Try another name.</string>
+</resources>
