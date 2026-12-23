@@ -33,6 +33,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":core:common")
 include(":core:domain")
+include(":core:data-fake")
 include(":core:designsystem")
 include(":core:navigation")
 include(":core:platform")
