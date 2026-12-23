@@ -1,0 +1,44 @@
+<resources>
+    <string name="demo_title">Demo controls</string>
+    <string name="demo_intro">These controls only exist in the demo build. They change what the sample data does.</string>
+
+    <string name="demo_section_scenario">Scenario</string>
+    <string name="demo_scenario_normal">Normal</string>
+    <string name="demo_scenario_normal_hint">Realistic data after a short delay</string>
+    <string name="demo_scenario_slow">Slow</string>
+    <string name="demo_scenario_slow_hint">Every call takes several seconds</string>
+    <string name="demo_scenario_empty">Empty</string>
+    <string name="demo_scenario_empty_hint">Lists are empty and counts are zero</string>
+    <string name="demo_scenario_error">Error</string>
+    <string name="demo_scenario_error_hint">Reads fail offline; an action fails once, then works on retry</string>
+    <string name="demo_scenario_no_permission">No permission</string>
+    <string name="demo_scenario_no_permission_hint">Everything is refused as forbidden</string>
+
+    <string name="demo_section_simulate">Simulate</string>
+    <string name="demo_web_sign_in">Simulate web sign-in</string>
+    <string name="demo_web_sign_in_hint">Starts a 60 second request on the Home tab</string>
+    <string name="demo_web_sign_in_number">Number the computer shows: %1$s</string>
+    <string name="demo_notification">Simulate a notification</string>
+    <string name="demo_notification_hint">Adds the next sample notification</string>
+
+    <string name="demo_section_data">Data</string>
+    <string name="demo_clear_signature">Clear saved signature</string>
+    <string name="demo_clear_signature_hint">Try the no signature yet paths</string>
+    <string name="demo_reset">Reset demo data</string>
+    <string name="demo_reset_hint">Restores the sample content. You stay signed in.</string>
+    <string name="demo_reset_confirm_title">Reset demo data?</string>
+    <string name="demo_reset_confirm_message">Everything you changed in the sample data goes back to how it started. You stay signed in and keep your settings.</string>
+    <string name="demo_reset_confirm_action">Reset</string>
+
+    <string name="demo_section_design">Design</string>
+    <string name="demo_catalog">Component catalog</string>
+    <string name="demo_catalog_hint">Every design system component in light and dark</string>
+
+    <string name="demo_done_scenario">Scenario set to %1$s</string>
+    <string name="demo_done_web_sign_in">Web sign-in request started</string>
+    <string name="demo_web_sign_in_off">Set up web sign-in in More first</string>
+    <string name="demo_done_notification">Notification added</string>
+    <string name="demo_done_signature">Saved signature cleared</string>
+    <string name="demo_done_reset">Demo data reset</string>
+    <string name="demo_back">Back</string>
+</resources>
