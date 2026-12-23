@@ -1,0 +1,242 @@
+<resources>
+    <!-- Shared -->
+    <string name="docs_title">Documents</string>
+    <string name="docs_back">Back</string>
+    <string name="docs_cancel">Cancel</string>
+    <string name="docs_done">Done</string>
+    <string name="docs_ok">OK</string>
+    <string name="docs_retry">Retry</string>
+    <string name="docs_remove">Remove</string>
+    <string name="docs_undo">Undo</string>
+    <string name="docs_open">Open</string>
+    <string name="docs_more">More</string>
+    <string name="docs_selected">Selected</string>
+    <string name="docs_create">Create</string>
+    <plurals name="docs_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+
+    <!-- B1 and B2: Documents root and folders -->
+    <string name="docs_search_hint">Search documents</string>
+    <string name="docs_add">Add</string>
+    <string name="docs_add_upload_files">Upload files</string>
+    <string name="docs_add_upload_photos">Upload photos</string>
+    <string name="docs_add_scan">Scan document</string>
+    <string name="docs_add_new_folder">New folder</string>
+    <string name="docs_new_folder">New folder</string>
+    <string name="docs_recent">Recent files</string>
+    <string name="docs_section_folders">Folders</string>
+    <string name="docs_section_files">Files</string>
+    <string name="docs_section_text">In documents</string>
+    <string name="docs_chip_all">All</string>
+    <string name="docs_chip_folders">Folders</string>
+    <string name="docs_chip_files">Files</string>
+    <string name="docs_sort">Sort</string>
+    <string name="docs_sort_name">Name</string>
+    <string name="docs_sort_date">Date modified</string>
+    <string name="docs_sort_size">Size</string>
+    <string name="docs_sort_direction">Order</string>
+    <string name="docs_sort_ascending">Ascending</string>
+    <string name="docs_sort_descending">Descending</string>
+    <string name="docs_layout_grid">Show as grid</string>
+    <string name="docs_layout_list">Show as list</string>
+    <string name="docs_folder_meta">%1$s · %2$s</string>
+    <string name="docs_file_meta">%1$s · %2$s · %3$s</string>
+    <string name="docs_empty_folder">This folder is empty</string>
+    <string name="docs_empty_folder_hint">Files and folders you add will appear here.</string>
+    <string name="docs_empty_folder_readonly">You can view this folder, but you can’t add to it.</string>
+    <string name="docs_empty_filtered_files">No files in this folder</string>
+    <string name="docs_empty_filtered_folders">No folders in this folder</string>
+    <string name="docs_selected_count">%1$d selected</string>
+    <string name="docs_select_all">Select all</string>
+    <string name="docs_action_rename">Rename</string>
+    <string name="docs_action_move">Move</string>
+    <string name="docs_action_copy">Copy</string>
+    <string name="docs_action_delete">Delete</string>
+    <string name="docs_action_details">Details</string>
+    <string name="docs_details_title">Details</string>
+    <string name="docs_details_items">Contains</string>
+    <string name="docs_details_modified">Modified</string>
+    <string name="docs_details_modified_by">Modified by</string>
+    <string name="docs_details_access">Your access</string>
+    <string name="docs_access_view">Can view</string>
+    <string name="docs_access_edit">Can edit</string>
+    <string name="docs_access_owner">Owner</string>
+
+    <!-- B3: names -->
+    <string name="docs_new_folder_title">New folder</string>
+    <string name="docs_rename_title">Rename</string>
+    <string name="docs_rename_save">Save</string>
+    <string name="docs_name_label">Name</string>
+    <string name="docs_name_hint">Folder name</string>
+    <string name="docs_name_empty">Enter a name</string>
+    <string name="docs_name_too_long">Use 120 characters or fewer</string>
+    <string name="docs_name_invalid">A name can’t contain / \\ : * ? " &lt; &gt; |</string>
+    <string name="docs_name_duplicate">That name is already used here</string>
+
+    <!-- B10: delete, move and messages -->
+    <string name="docs_delete_title">Delete %1$s?</string>
+    <plurals name="docs_delete_message">
+        <item quantity="one">It moves to the recycle bin.</item>
+        <item quantity="other">They move to the recycle bin.</item>
+    </plurals>
+    <string name="docs_delete_confirm">Delete</string>
+    <string name="docs_move_blocked_title">Can’t move here</string>
+    <string name="docs_move_blocked_message">%1$s already exists in “%2$s”. Rename it first, or choose another folder.</string>
+    <string name="docs_msg_folder_created">Folder “%1$s” created</string>
+    <string name="docs_msg_renamed">Renamed to “%1$s”</string>
+    <string name="docs_msg_moved">Moved %1$s to %2$s</string>
+    <string name="docs_msg_copied">Copied %1$s to %2$s</string>
+    <string name="docs_msg_moved_file">Moved to %1$s</string>
+    <string name="docs_msg_copied_file">Copied to %1$s</string>
+    <string name="docs_msg_deleted">%1$s deleted</string>
+    <string name="docs_msg_restored">%1$s restored</string>
+    <string name="docs_msg_picker_unavailable">Choosing files isn’t available on this device</string>
+    <string name="docs_refuse_same">It’s already in that folder</string>
+    <string name="docs_refuse_inside">A folder can’t go inside itself</string>
+    <string name="docs_refuse_no_permission">You can’t add items to that folder</string>
+
+    <!-- B9: folder picker -->
+    <string name="docs_picker_move_title">Move to</string>
+    <string name="docs_picker_copy_title">Copy to</string>
+    <string name="docs_picker_upload_title">Upload to</string>
+    <string name="docs_picker_move_here">Move here</string>
+    <string name="docs_picker_copy_here">Copy here</string>
+    <string name="docs_picker_upload_here">Upload here</string>
+    <string name="docs_picker_empty">No folders here</string>
+    <string name="docs_picker_empty_hint">You can still choose this folder.</string>
+
+    <!-- B4: file detail and share -->
+    <string name="docs_file_title">File</string>
+    <string name="docs_file_summary">%1$s · %2$s · Version %3$d</string>
+    <string name="docs_share">Share</string>
+    <string name="docs_download">Download</string>
+    <string name="docs_tab_details">Details</string>
+    <string name="docs_tab_versions">Versions</string>
+    <string name="docs_tab_activity">Activity</string>
+    <string name="docs_detail_location">Location</string>
+    <string name="docs_detail_owner">Owner</string>
+    <string name="docs_detail_created">Created</string>
+    <string name="docs_detail_modified">Modified</string>
+    <string name="docs_detail_access">Your access</string>
+    <string name="docs_version_label">Version %1$d</string>
+    <string name="docs_version_current">Current</string>
+    <string name="docs_version_meta">%1$s · %2$s</string>
+    <string name="docs_activity_empty">No activity yet</string>
+    <string name="docs_share_copy">Share a copy</string>
+    <string name="docs_share_copy_link">Copy link</string>
+    <string name="docs_share_people">People with access</string>
+    <string name="docs_msg_downloaded">Saved to Downloads as %1$s</string>
+    <string name="docs_msg_download_failed">Couldn’t save the file</string>
+    <string name="docs_msg_link_copied">Link copied</string>
+    <string name="docs_msg_no_share_app">No app can share this file</string>
+    <string name="docs_msg_share_failed">Couldn’t share the file</string>
+    <string name="docs_msg_no_open_app">No app can open this file</string>
+    <string name="docs_msg_open_failed">Couldn’t open the file</string>
+
+    <string name="docs_kind_powerpoint">PowerPoint</string>
+    <string name="docs_kind_picture">Image</string>
+    <string name="docs_kind_archive">Archive</string>
+    <string name="docs_kind_text">Text</string>
+    <string name="docs_kind_other">File</string>
+
+    <!-- B5: preview -->
+    <string name="docs_preview_external_title_other">This file opens in another app</string>
+    <string name="docs_preview_open_in">Open in another app</string>
+    <string name="docs_preview_page_indicator">%1$d / %2$d</string>
+    <string name="docs_preview_page_description">Page %1$d of %2$d</string>
+    <string name="docs_preview_image_description">Image</string>
+    <string name="docs_preview_external_title">%1$s files open in another app</string>
+    <string name="docs_preview_external_message">This file can’t be previewed here. Open it in an app on your device, or download a copy.</string>
+    <string name="docs_preview_problem_title">Can’t show this file</string>
+    <string name="docs_preview_pdf_password">This PDF is password protected. Open it in another app.</string>
+    <string name="docs_preview_pdf_corrupt">This PDF is damaged and can’t be shown.</string>
+    <string name="docs_preview_pdf_unsupported">This PDF can’t be shown here. Open it in another app.</string>
+    <string name="docs_preview_image_failed">This image can’t be shown. Open it in another app.</string>
+
+    <!-- B6: upload -->
+    <string name="docs_upload_title">Upload</string>
+    <string name="docs_upload_choose_title">What do you want to upload?</string>
+    <string name="docs_upload_choose_hint">Pick files or photos, or scan a paper document.</string>
+    <string name="docs_upload_destination">Upload to</string>
+    <string name="docs_upload_change">Change</string>
+    <string name="docs_upload_no_permission">You can’t upload to this folder. Choose another one.</string>
+    <string name="docs_upload_file_name">File name</string>
+    <plurals name="docs_upload_start">
+        <item quantity="one">Upload %1$d file</item>
+        <item quantity="other">Upload %1$d files</item>
+    </plurals>
+    <string name="docs_upload_percent">%1$d% of %2$s</string>
+    <string name="docs_upload_uploaded">Uploaded</string>
+    <string name="docs_upload_cancelled">Cancelled</string>
+    <string name="docs_upload_cancel_all">Cancel uploads</string>
+    <string name="docs_upload_retry_failed">Retry failed</string>
+    <string name="docs_upload_all_done">Upload complete</string>
+    <string name="docs_upload_summary">%1$s, %2$s</string>
+    <plurals name="docs_uploaded_count">
+        <item quantity="one">%1$d file uploaded</item>
+        <item quantity="other">%1$d files uploaded</item>
+    </plurals>
+    <plurals name="docs_upload_cancelled_count">
+        <item quantity="one">%1$d cancelled</item>
+        <item quantity="other">%1$d cancelled</item>
+    </plurals>
+    <plurals name="docs_upload_failed_count">
+        <item quantity="one">%1$d failed</item>
+        <item quantity="other">%1$d failed</item>
+    </plurals>
+    <plurals name="docs_banner_uploading">
+        <item quantity="one">Uploading %1$d file</item>
+        <item quantity="other">Uploading %1$d files</item>
+    </plurals>
+    <plurals name="docs_banner_failed">
+        <item quantity="one">%1$d upload failed</item>
+        <item quantity="other">%1$d uploads failed</item>
+    </plurals>
+    <string name="docs_banner_view">View</string>
+    <string name="docs_banner_dismiss">Dismiss</string>
+    <string name="docs_uploads_stopped">Uploads stopped because you changed workspace</string>
+    <string name="docs_upload_leave_title">Leave while uploading?</string>
+    <string name="docs_upload_leave_message">Uploads keep going in the background. You can come back to see how they got on.</string>
+    <string name="docs_upload_leave_confirm">Leave</string>
+    <string name="docs_upload_leave_stay">Stay</string>
+
+    <!-- B7: scan -->
+    <string name="docs_scan_title">Scan document</string>
+    <string name="docs_scan_starting">Opening the scanner</string>
+    <string name="docs_scan_unavailable_title">Scanning isn’t available</string>
+    <string name="docs_scan_unavailable_message">This device can’t scan documents right now. You can add photos of the pages instead.</string>
+    <string name="docs_scan_photos_instead">Choose photos instead</string>
+    <string name="docs_scan_name">Document name</string>
+    <string name="docs_scan_page_label">Page %1$d of %2$d</string>
+    <string name="docs_scan_move_up">Move page up</string>
+    <string name="docs_scan_move_down">Move page down</string>
+    <string name="docs_scan_add_page">Add page</string>
+    <string name="docs_scan_upload">Upload as PDF</string>
+    <string name="docs_scan_problem_none">Add at least one page.</string>
+    <string name="docs_scan_problem_unreadable">One of the pages can’t be read. Remove it and try again.</string>
+    <string name="docs_scan_problem_build">Couldn’t make the PDF. Try again.</string>
+
+    <!-- B8: search -->
+    <string name="docs_search_field">Search documents</string>
+    <string name="docs_scope_all">All</string>
+    <string name="docs_scope_files">Files</string>
+    <string name="docs_scope_folders">Folders</string>
+    <string name="docs_scope_text">Text</string>
+    <string name="docs_kind_any">Any type</string>
+    <string name="docs_kind_pdf">PDF</string>
+    <string name="docs_kind_word">Word</string>
+    <string name="docs_kind_excel">Excel</string>
+    <string name="docs_kind_image">Images</string>
+    <string name="docs_recent_searches">Recent searches</string>
+    <string name="docs_recent_clear">Clear all</string>
+    <string name="docs_recent_remove">Remove %1$s from recent searches</string>
+    <string name="docs_recent_empty">No recent searches</string>
+    <string name="docs_recent_empty_hint">Search by file name, folder or the text inside documents.</string>
+    <string name="docs_search_no_results">No results for “%1$s”</string>
+    <string name="docs_search_no_results_hint">Check the spelling or try a different word.</string>
+    <string name="docs_search_no_results_filters">Try removing a filter, or check the spelling.</string>
+    <string name="docs_search_clear_filters">Remove filters</string>
+    <string name="docs_search_text_page">Page %1$d · %2$s</string>
+</resources>

@@ -41,3 +41,4 @@ include(":core:ui")
 
 include(":feature:auth")
 include(":feature:home")
+include(":feature:documents")
