@@ -1,0 +1,88 @@
+<resources>
+    <string name="home_retry">Retry</string>
+    <string name="home_no_access">No access</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Good morning, %1$s</string>
+    <string name="home_greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="home_greeting_evening">Good evening, %1$s</string>
+    <string name="home_workspace_date">%1$s · %2$s</string>
+    <string name="home_web_sign_in_title">Are you trying to sign in?</string>
+    <string name="home_web_sign_in_message">A sign-in request from %1$s on %2$s is waiting for you.</string>
+    <string name="home_review">Review</string>
+
+    <string name="home_needs_action">Needs your action</string>
+    <string name="home_see_all_count">See all (%1$d)</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_all_caught_up">You’re all caught up</string>
+    <string name="home_all_caught_up_message">Nothing needs your action right now.</string>
+    <string name="home_from_department">%1$s · %2$s</string>
+    <string name="home_due">Due %1$s</string>
+    <string name="home_overdue_now">Due now</string>
+    <string name="home_overdue_minutes">%1$d min overdue</string>
+    <string name="home_overdue_hours">%1$d h overdue</string>
+    <string name="home_overdue_yesterday">Due yesterday</string>
+    <plurals name="home_overdue_days">
+        <item quantity="one">%1$d day overdue</item>
+        <item quantity="other">%1$d days overdue</item>
+    </plurals>
+    <string name="home_no_due_date">No due date</string>
+    <string name="home_action_approve">Approve</string>
+    <string name="home_action_sign">Sign</string>
+    <string name="home_action_acknowledge">Acknowledge</string>
+    <string name="home_action_reply">Reply</string>
+
+    <string name="home_counter_approvals">Approvals</string>
+    <string name="home_counter_unread_memos">Unread memos</string>
+    <string name="home_counter_tasks_today">Tasks today</string>
+    <string name="home_counter_overdue">Overdue</string>
+
+    <string name="home_todays_tasks">Today’s tasks</string>
+    <string name="home_no_tasks_today">No tasks due today.</string>
+    <string name="home_task_complete">Complete %1$s</string>
+    <string name="home_task_all_day">All day</string>
+    <string name="home_task_due_at">Due %1$s</string>
+    <string name="home_task_completed">Task completed</string>
+    <string name="home_task_reopened">Task reopened</string>
+    <string name="home_undo">Undo</string>
+
+    <string name="home_quick_actions">Quick actions</string>
+    <string name="home_quick_upload">Upload</string>
+    <string name="home_quick_scan">Scan</string>
+    <string name="home_quick_new_memo">New memo</string>
+    <string name="home_quick_new_task">New task</string>
+
+    <string name="home_recent_files">Recent files</string>
+    <string name="home_no_recent_files">Files you upload or change will appear here.</string>
+    <string name="home_file_meta">%2$s · %1$s</string>
+
+    <!-- Needs your action -->
+    <string name="home_needs_action_title">Needs your action</string>
+    <string name="home_filter_all">All</string>
+    <string name="home_filter_empty">Nothing of this type</string>
+    <string name="home_filter_empty_message">Choose another type to see the rest.</string>
+    <string name="home_kind_workflow">Workflows</string>
+    <string name="home_kind_memo">Memos</string>
+    <string name="home_kind_letter">Letters</string>
+    <string name="home_kind_circular">Circulars</string>
+    <string name="home_bucket_overdue">Overdue</string>
+    <string name="home_bucket_today">Today</string>
+    <string name="home_bucket_later">Later</string>
+
+    <!-- Notifications -->
+    <string name="home_notifications_title">Notifications</string>
+    <string name="home_tab_all">All</string>
+    <string name="home_tab_unread">Unread</string>
+    <string name="home_mark_all_read">Mark all read</string>
+    <string name="home_all_marked_read">All notifications marked read</string>
+    <string name="home_mark_read">Mark read</string>
+    <string name="home_mark_unread">Mark unread</string>
+    <string name="home_unread">Unread</string>
+    <string name="home_day_today">Today</string>
+    <string name="home_day_yesterday">Yesterday</string>
+    <string name="home_day_earlier">Earlier</string>
+    <string name="home_notifications_empty">No notifications</string>
+    <string name="home_notifications_empty_message">Updates about your work will appear here.</string>
+    <string name="home_notifications_unread_empty">Nothing unread</string>
+    <string name="home_notifications_unread_empty_message">You’ve seen everything.</string>
+</resources>

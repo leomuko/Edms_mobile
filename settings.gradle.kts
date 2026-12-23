@@ -40,3 +40,4 @@ include(":core:platform")
 include(":core:ui")
 
 include(":feature:auth")
+include(":feature:home")
