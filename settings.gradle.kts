@@ -39,3 +39,4 @@ include(":core:navigation")
 include(":core:platform")
 include(":core:ui")
 
+include(":feature:auth")
