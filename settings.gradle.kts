@@ -36,4 +36,5 @@ include(":core:domain")
 include(":core:designsystem")
 include(":core:navigation")
 include(":core:platform")
+include(":core:ui")
 
