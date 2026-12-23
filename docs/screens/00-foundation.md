@@ -17,4 +17,4 @@ EdmsButton (primary, secondary, danger, text; loading; leading icon), EdmsIconBu
 - Edge to edge, themed splash with the plus mark, adaptive launcher icon (blue plus on white) with monochrome layer.
 - Tabs and navigation as in `docs/architecture.md`. Inbox and Home tabs show unread badges.
 - Every key has an entry from day one: features not built yet show a plain placeholder screen with its name, so the graph is complete.
-- `scripts/gw`, `scripts/run-demo`, `scripts/emulator`, `scripts/ui`, `scripts/shot` as used in CLAUDE.md and the QA skill.
+- `scripts/gw`, `scripts/run-demo`, `scripts/emulator`, `scripts/ui`, `scripts/shot`, described in the README.

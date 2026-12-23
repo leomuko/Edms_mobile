@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Make a device ready: use what is connected, or start the Pixel_10 emulator and wait until it has booted.
+# Animations are turned off on emulators only; a real phone keeps its settings.
+# Usage: scripts/emulator          (EDMS_AVD picks another AVD, ANDROID_SERIAL picks one of several devices)
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_env.sh"
+
+if ! "$ADB" devices | grep -q "[[:space:]]device$"; then
+  echo "emulator: starting $AVD_NAME..."
+  mkdir -p "$ROOT/build"
+  nohup "$EMULATOR_BIN" -avd "$AVD_NAME" -no-snapshot-save -no-boot-anim -netdelay none -netspeed full \
+    > "$ROOT/build/emulator.log" 2>&1 &
+fi
+
+"$ADB" wait-for-device
+until [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do sleep 2; done
+if [[ "$("$ADB" get-serialno)" == emulator-* ]]; then
+  for s in window_animation_scale transition_animation_scale animator_duration_scale; do
+    "$ADB" shell settings put global "$s" 0
+  done
+fi
+echo "emulator: ready"

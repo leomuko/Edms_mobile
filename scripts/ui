@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Inspect and drive the emulator UI through uiautomator.
+#   scripts/ui dump                    one line per element: text | description | clickable | centre x,y
+#   scripts/ui tap "<text>"            tap the element whose text or description matches (exact, else contains)
+#   scripts/ui tap-xy <x> <y>
+#   scripts/ui type "<text>"           type into the focused field (spaces allowed)
+#   scripts/ui back
+#   scripts/ui swipe-up | swipe-down   scroll the screen content
+#   scripts/ui swipe-left "<text>"     swipe the matching element to the left (for swipe actions on rows)
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_env.sh"
+
+usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+[ $# -ge 1 ] || usage
+
+dump_xml() {
+  "$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  "$ADB" exec-out cat /sdcard/ui.xml
+}
+
+# Prints: text<TAB>description<TAB>clickable<TAB>cx,cy   for elements with a label or that are clickable.
+elements() {
+  dump_xml | /usr/bin/python3 -I -c '
+import sys, re
+import xml.etree.ElementTree as ET
+root = ET.fromstring(sys.stdin.read())
+for n in root.iter("node"):
+    text, desc = n.get("text", ""), n.get("content-desc", "")
+    clickable = n.get("clickable") == "true"
+    if not (text or desc or clickable):
+        continue
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
+    if not m:
+        continue
+    x1, y1, x2, y2 = map(int, m.groups())
+    print("%s\t%s\t%s\t%d,%d" % (text, desc, "clickable" if clickable else "-", (x1 + x2) // 2, (y1 + y2) // 2))
+'
+}
+
+# Find the centre of the best match for a label: exact text/description first, then substring.
+find_center() {
+  local label="$1" lines
+  lines="$(elements)"
+  LABEL="$label" /usr/bin/python3 -I -c '
+import os, sys
+label = os.environ["LABEL"]
+rows = [l.rstrip("\n").split("\t") for l in sys.stdin if l.strip()]
+exact = [r for r in rows if label in (r[0], r[1])]
+part = [r for r in rows if label.lower() in (r[0] + " " + r[1]).lower()]
+hit = (exact or part or [None])[0]
+if not hit:
+    sys.exit(1)
+print(hit[3].replace(",", " "))
+' <<<"$lines"
+}
+
+case "$1" in
+  dump) elements | awk -F'\t' '{printf "text=\"%s\" desc=\"%s\" %s at %s\n", $1, $2, $3, $4}' ;;
+  tap)
+    [ $# -eq 2 ] || usage
+    if ! xy="$(find_center "$2")"; then echo "ui: nothing matches \"$2\"" >&2; exit 1; fi
+    "$ADB" shell input tap $xy ;;
+  tap-xy) [ $# -eq 3 ] || usage; "$ADB" shell input tap "$2" "$3" ;;
+  type) [ $# -eq 2 ] || usage; "$ADB" shell input text "$(printf '%s' "$2" | sed 's/ /%s/g')" ;;
+  back) "$ADB" shell input keyevent KEYCODE_BACK ;;
+  swipe-up|swipe-down)
+    size="$("$ADB" shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1)"; w="${size%x*}"; h="${size#*x}"
+    x=$((w / 2)); top=$((h * 3 / 10)); bottom=$((h * 7 / 10))
+    if [ "$1" = swipe-up ]; then "$ADB" shell input swipe $x $bottom $x $top 300
+    else "$ADB" shell input swipe $x $top $x $bottom 300; fi ;;
+  swipe-left)
+    [ $# -eq 2 ] || usage
+    if ! xy="$(find_center "$2")"; then echo "ui: nothing matches \"$2\"" >&2; exit 1; fi
+    set -- $xy
+    "$ADB" shell input swipe $(( $1 + 250 )) "$2" $(( $1 - 250 )) "$2" 250 ;;
+  *) usage ;;
+esac

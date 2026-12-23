@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Screenshot the emulator to build/shots/<name>.png, downscaled to about 540 px wide.
+# Usage: scripts/shot <name>
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_env.sh"
+[ $# -eq 1 ] || { echo "usage: scripts/shot <name>" >&2; exit 2; }
+
+OUT="$ROOT/build/shots"
+mkdir -p "$OUT"
+"$ADB" exec-out screencap -p > "$OUT/$1.png"
+sips --resampleWidth 540 "$OUT/$1.png" >/dev/null
+echo "$OUT/$1.png"
