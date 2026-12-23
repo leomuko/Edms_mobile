@@ -33,4 +33,5 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":core:common")
 include(":core:domain")
+include(":core:navigation")
 
