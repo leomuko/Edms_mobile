@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_retry">Retry</string>
+    <string name="ds_close">Close</string>
+    <string name="ds_cancel">Cancel</string>
+    <string name="ds_done">Done</string>
+    <string name="ds_ok">OK</string>
+    <string name="ds_search">Search</string>
+    <string name="ds_clear">Clear</string>
+    <string name="ds_back">Back</string>
+    <string name="ds_more_options">More options</string>
+    <string name="ds_show_password">Show password</string>
+    <string name="ds_hide_password">Hide password</string>
+    <string name="ds_loading">Loading</string>
+    <string name="ds_notifications">Notifications</string>
+    <string name="ds_profile">Profile</string>
+    <string name="ds_remove">Remove</string>
+    <string name="ds_selected">Selected</string>
+
+    <string name="ds_error_title">Something went wrong</string>
+    <string name="ds_error_message">We couldn’t load this. Please try again.</string>
+    <string name="ds_offline_title">You’re offline</string>
+    <string name="ds_offline_message">Check your connection and try again.</string>
+    <string name="ds_no_permission_title">No access</string>
+    <string name="ds_no_permission_message">You don’t have permission to view this. Ask an administrator if you need access.</string>
+    <string name="ds_not_found_title">No longer available</string>
+    <string name="ds_not_found_message">This item was moved or deleted.</string>
+    <string name="ds_conflict_title">Updated by someone else</string>
+    <string name="ds_conflict_message">Reload to see the latest version.</string>
+    <string name="ds_reload">Reload</string>
+    <string name="ds_unauthorized_title">Session expired</string>
+    <string name="ds_unauthorized_message">Sign in again to continue.</string>
+
+    <string name="ds_priority_low">Low</string>
+    <string name="ds_priority_normal">Normal</string>
+    <string name="ds_priority_high">High</string>
+    <string name="ds_priority_urgent">Urgent</string>
+
+    <string name="ds_stage_done">Done</string>
+    <string name="ds_stage_current">Current</string>
+    <string name="ds_stage_upcoming">Upcoming</string>
+    <string name="ds_stage_rejected">Rejected</string>
+    <string name="ds_stage_sent_back">Sent back</string>
+
+    <string name="ds_people_search">Search people</string>
+    <string name="ds_people_none">No people found</string>
+    <string name="ds_people_none_hint">Try a different name or department.</string>
+
+    <string name="ds_signature_hint">Sign here</string>
+    <string name="ds_signature_description">Signature area. Draw with your finger.</string>
+    <string name="ds_date_select">Select date</string>
+    <string name="ds_time_select">Select time</string>
+    <string name="ds_date_none">Not set</string>
+    <string name="ds_counter">%1$d / %2$d</string>
+    <string name="ds_count_more">%1$d more</string>
+    <string name="ds_sheet_grabber">Drag handle</string>
+    <string name="ds_pull_refresh">Pull to refresh</string>
+    <string name="ds_empty_title">Nothing here yet</string>
+    <string name="ds_today">Today</string>
+    <string name="ds_previous_month">Previous month</string>
+    <string name="ds_next_month">Next month</string>
+    <string name="ds_weekday_mon">Mon</string>
+    <string name="ds_weekday_tue">Tue</string>
+    <string name="ds_weekday_wed">Wed</string>
+    <string name="ds_weekday_thu">Thu</string>
+    <string name="ds_weekday_fri">Fri</string>
+    <string name="ds_weekday_sat">Sat</string>
+    <string name="ds_weekday_sun">Sun</string>
+</resources>
