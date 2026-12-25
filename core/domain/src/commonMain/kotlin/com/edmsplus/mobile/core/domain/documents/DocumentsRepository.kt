@@ -116,7 +116,8 @@ object ItemNames {
     fun validate(name: String, siblings: Collection<String>): NameError? {
         val trimmed = name.trim()
         return when {
-            trimmed.isEmpty() -> NameError.EMPTY
+            // Dots alone name nothing, and "." and ".." mean a folder itself and its parent.
+            trimmed.all { it == '.' } -> NameError.EMPTY
             trimmed.length > MAX_LENGTH -> NameError.TOO_LONG
             trimmed.any { it in FORBIDDEN_CHARACTERS } -> NameError.INVALID_CHARACTERS
             siblings.any { it.trim().equals(trimmed, ignoreCase = true) } -> NameError.DUPLICATE

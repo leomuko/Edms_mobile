@@ -18,6 +18,7 @@ class ItemNamesTest {
     fun `empty and blank names are refused`() {
         assertEquals(NameError.EMPTY, ItemNames.validate("", siblings))
         assertEquals(NameError.EMPTY, ItemNames.validate("   ", siblings))
+        for (dots in listOf(".", "..", " ... ")) assertEquals(NameError.EMPTY, ItemNames.validate(dots, siblings), dots)
     }
 
     @Test
