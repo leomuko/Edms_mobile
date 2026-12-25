@@ -6,6 +6,7 @@ import com.edmsplus.mobile.feature.inbox.memos.compose.NewMemoViewModel
 import com.edmsplus.mobile.feature.inbox.memos.compose.RecipientList
 import com.edmsplus.mobile.feature.inbox.testing.FakeDirectoryRepository
 import com.edmsplus.mobile.feature.inbox.testing.FakeMemoRepository
+import com.edmsplus.mobile.feature.inbox.testing.FakeSession
 import com.edmsplus.mobile.feature.inbox.testing.StubDocumentsRepository
 import com.edmsplus.mobile.feature.inbox.testing.ViewModelTest
 
@@ -15,7 +16,7 @@ abstract class NewMemoTestBase : ViewModelTest() {
     protected val documents = StubDocumentsRepository()
 
     protected fun viewModel(resume: String? = null, handle: SavedStateHandle = SavedStateHandle(), id: String = "draft-1") =
-        NewMemoViewModel(resume, repository, FakeDirectoryRepository(), documents, handle) { id }
+        NewMemoViewModel(resume, repository, FakeDirectoryRepository(), FakeSession(), documents, handle) { id }
 
     protected fun NewMemoViewModel.dispatch(vararg actions: NewMemoAction) = actions.forEach(::onAction)
 

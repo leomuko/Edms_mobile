@@ -38,6 +38,7 @@ val inboxModule = module {
             resumeDraftId = params.getOrNull<String>(),
             memos = get(),
             directory = get(),
+            session = get(),
             documents = get(),
             handle = get(),
             newDraftId = { Uuid.random().toString() },

@@ -13,6 +13,8 @@ import com.edmsplus.mobile.core.domain.communications.RequiredResponse
 import com.edmsplus.mobile.core.domain.documents.DocumentsRepository
 import com.edmsplus.mobile.core.domain.people.DirectoryRepository
 import com.edmsplus.mobile.core.domain.people.Person
+import com.edmsplus.mobile.core.domain.session.SessionRepository
+import com.edmsplus.mobile.core.domain.session.owner
 import com.edmsplus.mobile.core.platform.PickedFile
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -42,6 +44,7 @@ class NewMemoViewModel(
     resumeDraftId: String?,
     private val memos: MemoRepository,
     directory: DirectoryRepository,
+    private val session: SessionRepository,
     private val documents: DocumentsRepository,
     private val handle: SavedStateHandle,
     newDraftId: () -> String,
@@ -199,12 +202,18 @@ class NewMemoViewModel(
                         departments is LoadState.Failed -> departments
                         roles is LoadState.Failed -> roles
                         people is LoadState.Content && departments is LoadState.Content && roles is LoadState.Content ->
-                            LoadState.Content(Directory(people.value, departments.value, roles.value))
+                            LoadState.Content(Directory(people.value.withoutMe(), departments.value, roles.value))
                         else -> LoadState.Loading
                     }
                 }
             }.collect { loaded -> _state.update { it.copy(directory = loaded) } }
         }
+    }
+
+    /** Nobody writes a memo to themselves. A draft that still names the user loses them when it is restored. */
+    private fun List<Person>.withoutMe(): List<Person> {
+        val me = session.session.value.owner?.user
+        return filter { it.userNo != me }
     }
 
     private fun observeAutosave() {

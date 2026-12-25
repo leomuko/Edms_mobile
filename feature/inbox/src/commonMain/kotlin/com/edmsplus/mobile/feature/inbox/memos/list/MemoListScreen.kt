@@ -178,7 +178,7 @@ private fun List<MemoDraft>.matching(query: String): List<MemoDraft> =
 
 @Composable
 private fun DraftRow(draft: MemoDraft, dates: RelativeDateFormatter, onClick: () -> Unit) {
-    val recipients = draft.toPeople.size + draft.toDepartments.size
+    val recipients = draft.toPeople.size + draft.toDepartments.size + draft.cc.size
     ListRow(
         title = draft.subject.ifBlank { stringResource(Res.string.inbox_draft_no_subject) },
         subtitle = if (recipients == 0) {

@@ -10,6 +10,7 @@ import com.edmsplus.mobile.core.domain.documents.DocumentsRepository
 import com.edmsplus.mobile.core.domain.documents.SearchRepository
 import com.edmsplus.mobile.core.domain.home.BadgeRepository
 import com.edmsplus.mobile.core.domain.people.DirectoryRepository
+import com.edmsplus.mobile.core.domain.session.SessionRepository
 import com.edmsplus.mobile.core.navigation.InboxRoot
 import com.edmsplus.mobile.feature.inbox.circulars.CircularDetailViewModel
 import com.edmsplus.mobile.feature.inbox.circulars.CircularListViewModel
@@ -27,6 +28,7 @@ import com.edmsplus.mobile.feature.inbox.testing.FakeDirectoryRepository
 import com.edmsplus.mobile.feature.inbox.testing.FakeLetterRepository
 import com.edmsplus.mobile.feature.inbox.testing.FakeMemoRepository
 import com.edmsplus.mobile.feature.inbox.testing.FakeSearchRepository
+import com.edmsplus.mobile.feature.inbox.testing.FakeSession
 import com.edmsplus.mobile.feature.inbox.testing.StubDocumentsRepository
 import com.edmsplus.mobile.feature.inbox.testing.ViewModelTest
 import kotlin.test.Test
@@ -43,6 +45,7 @@ class InboxModuleTest : ViewModelTest() {
         single<DirectoryRepository> { FakeDirectoryRepository() }
         single<DocumentsRepository> { StubDocumentsRepository() }
         single<SearchRepository> { FakeSearchRepository() }
+        single<SessionRepository> { FakeSession() }
         factory { SavedStateHandle() }
     }
 

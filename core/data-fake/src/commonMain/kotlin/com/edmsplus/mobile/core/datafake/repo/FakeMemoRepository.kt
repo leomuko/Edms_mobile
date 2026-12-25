@@ -148,7 +148,7 @@ internal class FakeMemoRepository(private val store: FakeStore) : MemoRepository
         val pdf = FileItem(FileId(store.newId("att")), "Memo ${id.value}.pdf", FileKind.PDF, 96_000, null, now, now, me, me, 1, ItemPermissions.Viewer)
         val memo = Memo(
             id, "MEM/${me.department.take(3).uppercase()}/2026/${w.ws.memos.size + 100}", draft.subject.trim(), parseBody(draft.message), draft.message.substringBefore('\n').take(120),
-            me, to, draft.cc.mapNotNull { w.ws.person(it) }, emptyList(), now, draft.priority, draft.requiredResponse,
+            me, to, draft.cc.filter { it != me.userNo }.mapNotNull { w.ws.person(it) }, emptyList(), now, draft.priority, draft.requiredResponse,
             draft.respondWithinHours?.takeIf { draft.requiredResponse != RequiredResponse.READ }?.let { now + it.hours },
             true, null, null, null, draft.attachments.map { Attachment(it.fileId, it.name, FileKind.fromFileName(it.name), it.sizeBytes) }, emptyList(),
             to.map { RecipientStatus(it, null, null, null) }, pdf.id,

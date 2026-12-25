@@ -3,10 +3,13 @@ package com.edmsplus.mobile.feature.inbox.memos
 import app.cash.turbine.test
 import com.edmsplus.mobile.core.common.DataError
 import com.edmsplus.mobile.core.common.DataResult
+import com.edmsplus.mobile.core.common.LoadState
+import com.edmsplus.mobile.core.domain.DraftId
 import com.edmsplus.mobile.feature.inbox.memos.compose.Busy
 import com.edmsplus.mobile.feature.inbox.memos.compose.MemoField
 import com.edmsplus.mobile.feature.inbox.memos.compose.MemoFieldError
 import com.edmsplus.mobile.feature.inbox.memos.compose.MemoOverlay
+import com.edmsplus.mobile.feature.inbox.memos.compose.MemoForm
 import com.edmsplus.mobile.feature.inbox.memos.compose.NewMemoAction
 import com.edmsplus.mobile.feature.inbox.memos.compose.NewMemoEffect
 import com.edmsplus.mobile.feature.inbox.memos.compose.RecipientList
@@ -154,5 +157,28 @@ class NewMemoSendingTest : NewMemoTestBase() {
             assertEquals(NewMemoEffect.Failed(DataError.Offline), awaitItem())
             expectNoEvents()
         }
+    }
+
+    @Test
+    fun theUserIsNotOfferedAndCannotBePickedInEitherList() = runTest {
+        val vm = viewModel()
+        val directory = (vm.state.value.directory as LoadState.Content).value
+        assertTrue(directory.people.none { it.userNo == Me.userNo })
+        assertTrue(directory.groups.none { Me.userNo.value.toString() in it.memberIds })
+        vm.dispatch(
+            NewMemoAction.RecipientsPicked(RecipientList.To, setOf("1", "2")),
+            NewMemoAction.RecipientsPicked(RecipientList.Cc, setOf("1", "3")),
+        )
+        assertEquals(listOf(Daniel), vm.state.value.form.to)
+        assertEquals(listOf(Grace), vm.state.value.form.cc)
+    }
+
+    @Test
+    fun anOlderDraftToTheUserLosesThemWhenOpened() = runTest {
+        val id = DraftId("old")
+        repository.draftStore.value = mapOf(id to MemoForm(to = listOf(Me, Daniel), cc = listOf(Me), subject = "Budget").toDraft(id))
+        val vm = viewModel(resume = "old")
+        assertEquals(listOf(Daniel), vm.state.value.form.to)
+        assertTrue(vm.state.value.form.cc.isEmpty())
     }
 }
