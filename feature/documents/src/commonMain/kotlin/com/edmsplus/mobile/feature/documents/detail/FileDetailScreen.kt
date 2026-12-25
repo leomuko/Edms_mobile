@@ -253,7 +253,7 @@ private fun DetailDialogs(state: DetailUiState, onAction: (DetailAction) -> Unit
             title = stringResource(Res.string.docs_rename_title),
             actionLabel = stringResource(Res.string.docs_rename_save),
             field = state.nameField,
-            unchanged = state.nameField.text.trim() == name,
+            unchanged = state.nameField.fullName == name,
             onChange = { onAction(DetailAction.NameChanged(it)) },
             onSubmit = { onAction(DetailAction.SubmitName) },
             onDismiss = dismiss,

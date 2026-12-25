@@ -19,6 +19,7 @@ import com.edmsplus.mobile.feature.documents.support.JobState
 import com.edmsplus.mobile.feature.documents.support.PickedSourceHolder
 import com.edmsplus.mobile.feature.documents.support.UploadManager
 import com.edmsplus.mobile.feature.documents.support.UploadSource
+import com.edmsplus.mobile.feature.documents.upload.ReviewItem
 import com.edmsplus.mobile.feature.documents.upload.UploadAction
 import com.edmsplus.mobile.feature.documents.upload.UploadEffect
 import com.edmsplus.mobile.feature.documents.upload.UploadPhase
@@ -111,7 +112,7 @@ internal class UploadViewModelTest : MainDispatcherTest() {
         val vm = viewModel(scope())
         advanceUntilIdle()
         assertEquals(UploadPhase.Review, vm.state.value.phase)
-        assertEquals(listOf("a.pdf", "b.pdf"), vm.state.value.items.map { it.name })
+        assertEquals(listOf("a.pdf", "b.pdf"), vm.state.value.items.map { it.parts.fullName })
         assertEquals("Finance", vm.state.value.destination.name)
         assertNull(holder.take(), "the hand-over is consumed")
     }
@@ -143,13 +144,22 @@ internal class UploadViewModelTest : MainDispatcherTest() {
         val vm = viewModel(scope())
         advanceUntilIdle()
         val first = vm.state.value.items[0].key
-        vm.onAction(UploadAction.Rename(first, "b.pdf"))
+        vm.onAction(UploadAction.Rename(first, "b"))
         assertEquals(NameError.DUPLICATE, vm.state.value.items[0].error)
         assertTrue(!vm.state.value.canStart)
-        vm.onAction(UploadAction.Rename(first, "bad:name.pdf"))
+        vm.onAction(UploadAction.Rename(first, "bad:name"))
         assertEquals(NameError.INVALID_CHARACTERS, vm.state.value.items[0].error)
-        vm.onAction(UploadAction.Rename(first, "renamed.pdf"))
+        vm.onAction(UploadAction.Rename(first, "renamed"))
         assertTrue(vm.state.value.canStart)
+        assertEquals("renamed.pdf", vm.state.value.items[0].parts.fullName)
+    }
+
+    @Test
+    fun aPickedFileWithoutAnExtensionGetsTheOneOfItsType() {
+        fun nameOf(name: String, type: String) = ReviewItem.of(1, UploadSource.of(name, ByteArray(1), type)).parts.fullName
+        assertEquals("test photo.png", nameOf("test photo", "image/png"))
+        assertEquals("data", nameOf("data", "application/octet-stream"))
+        assertEquals("photo.jpeg", nameOf("photo.jpeg", "image/jpeg"))
     }
 
     @Test

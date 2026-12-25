@@ -2,6 +2,7 @@ package com.edmsplus.mobile.feature.documents.scan
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.edmsplus.mobile.core.domain.documents.FileNameParts
 import com.edmsplus.mobile.core.domain.documents.NameError
 import com.edmsplus.mobile.core.platform.ImagesToPdf
 import com.edmsplus.mobile.core.platform.PdfBuildResult
@@ -9,7 +10,6 @@ import com.edmsplus.mobile.core.platform.ScanResult
 import com.edmsplus.mobile.core.ui.DateText
 import com.edmsplus.mobile.feature.documents.support.PickedSourceHolder
 import com.edmsplus.mobile.feature.documents.support.UploadSource
-import com.edmsplus.mobile.feature.documents.support.validateName
 import kotlin.time.Clock
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -93,7 +93,7 @@ class ScanViewModel(
             ScanAction.AddPage -> if (_state.value.canAddPage) _effects.trySend(ScanEffect.RequestScan(MAX_PAGES - _state.value.pages.size))
             is ScanAction.Move -> move(action.id, action.delta)
             is ScanAction.Delete -> edit { it.filterNot { page -> page.id == action.id } }
-            is ScanAction.NameChanged -> _state.update { it.copy(name = action.text, nameError = validateName(action.text, emptyList()), problem = null) }
+            is ScanAction.NameChanged -> _state.update { it.copy(name = action.text, nameError = FileNameParts(action.text, PDF).validate(emptyList()), problem = null) }
             ScanAction.Upload -> upload()
             ScanAction.Cancel -> _effects.trySend(ScanEffect.Close)
         }
@@ -137,7 +137,7 @@ class ScanViewModel(
         if (!s.canUpload) return
         _state.update { it.copy(building = true, problem = null) }
         viewModelScope.launch {
-            val fileName = "${s.name.trim()}.pdf"
+            val fileName = FileNameParts(s.name, PDF).fullName
             val pdf = when (val built = imagesToPdf.build(s.pages.map { it.jpeg })) {
                 is PdfBuildResult.Built -> built.bytes
                 PdfBuildResult.Unavailable -> scannerPdf ?: return@launch fail(ScanProblem.CannotBuild)
@@ -153,6 +153,8 @@ class ScanViewModel(
     private fun fail(problem: ScanProblem) = _state.update { it.copy(building = false, problem = problem) }
 
     private companion object {
+        const val PDF = "pdf"
+
         fun defaultName(clock: Clock) = "Scan ${DateText.date(DateText.today(clock))}"
     }
 }

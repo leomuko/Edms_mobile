@@ -239,11 +239,33 @@ internal class BrowseViewModelTest : MainDispatcherTest() {
         val vm = viewModel()
         advanceUntilIdle()
         vm.onAction(BrowseAction.ShowDialog(BrowseDialog.Rename(ItemRef.File(reports.id), reports.name)))
-        assertEquals("Reports.pdf", vm.state.value.nameField.text)
-        vm.onAction(BrowseAction.NameChanged("Reports.pdf"))
+        assertEquals("Reports", vm.state.value.nameField.text)
+        vm.onAction(BrowseAction.NameChanged("Reports"))
         assertNull(vm.state.value.nameField.error)
-        vm.onAction(BrowseAction.NameChanged("Plan.docx"))
-        assertEquals(NameError.DUPLICATE, vm.state.value.nameField.error)
+    }
+
+    @Test
+    fun renamingAFileKeepsItsExtension() = runTest(dispatcher) {
+        seedFinance()
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onAction(BrowseAction.ShowDialog(BrowseDialog.Rename(ItemRef.File(reports.id), reports.name)))
+        vm.onAction(BrowseAction.NameChanged(""))
+        assertEquals(NameError.EMPTY, vm.state.value.nameField.error)
+        vm.onAction(BrowseAction.NameChanged("Summary"))
+        assertEquals("Summary.pdf", vm.state.value.nameField.fullName)
+        vm.onAction(BrowseAction.SubmitName)
+        advanceUntilIdle()
+        assertEquals(listOf<Pair<ItemRef, String>>(ItemRef.File(reports.id) to "Summary.pdf"), repo.renamed)
+    }
+
+    @Test
+    fun aFolderNameWithADotIsEditedWhole() = runTest(dispatcher) {
+        seedFinance()
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onAction(BrowseAction.ShowDialog(BrowseDialog.Rename(ItemRef.Folder(budgets.id), "Budgets.old")))
+        assertEquals("Budgets.old", vm.state.value.nameField.text)
     }
 
     @Test

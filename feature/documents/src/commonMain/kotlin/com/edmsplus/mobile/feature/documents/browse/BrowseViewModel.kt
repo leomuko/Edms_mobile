@@ -30,7 +30,6 @@ import com.edmsplus.mobile.feature.documents.support.siblingNames
 import com.edmsplus.mobile.feature.documents.support.toFolderId
 import com.edmsplus.mobile.feature.documents.support.toKeyArg
 import com.edmsplus.mobile.feature.documents.support.transferItems
-import com.edmsplus.mobile.feature.documents.support.validateName
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -183,7 +182,11 @@ class BrowseViewModel(
             else -> true
         }
         if (!allowed) return
-        val field = if (dialog is BrowseDialog.Rename) NameField(text = dialog.originalName) else NameField()
+        val field = when {
+            dialog !is BrowseDialog.Rename -> NameField()
+            dialog.item is ItemRef.File -> NameField.forFile(dialog.originalName)
+            else -> NameField(text = dialog.originalName)
+        }
         _state.update { it.copy(dialog = dialog, nameField = field) }
     }
 
@@ -198,7 +201,7 @@ class BrowseViewModel(
         val s = _state.value
         val except = (s.dialog as? BrowseDialog.Rename)?.item
         val siblings = s.loadedContent?.let { c -> if (except == id.asRef()) emptyList() else c.siblingNames(except) }.orEmpty()
-        _state.update { it.copy(nameField = NameField(text = text, error = validateName(text, siblings))) }
+        _state.update { it.copy(nameField = it.nameField.typed(text, siblings)) }
     }
 
     private fun submitName() {
@@ -210,7 +213,7 @@ class BrowseViewModel(
         if (field.error != null) return
         _state.update { it.copy(nameField = field.copy(submitting = true)) }
         viewModelScope.launch {
-            val name = field.text.trim()
+            val name = field.fullName
             val result = when (dialog) {
                 is BrowseDialog.Rename -> repository.rename(dialog.item, name)
                 else -> when (val created = repository.createFolder(id, name)) {

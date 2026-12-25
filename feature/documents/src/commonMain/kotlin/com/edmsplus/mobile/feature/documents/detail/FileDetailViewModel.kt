@@ -31,7 +31,6 @@ import com.edmsplus.mobile.feature.documents.support.DeleteNotices
 import com.edmsplus.mobile.feature.documents.support.TransferOutcome
 import com.edmsplus.mobile.feature.documents.support.folderKey
 import com.edmsplus.mobile.feature.documents.support.transferItems
-import com.edmsplus.mobile.feature.documents.support.validateName
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -151,9 +150,9 @@ class FileDetailViewModel(
             DetailAction.CopyLink -> copyLink()
             DetailAction.Download -> download()
             DetailAction.OpenRename -> current?.takeIf { it.file.permissions.canEdit }?.let { c ->
-                _state.update { it.copy(dialog = DetailDialog.Rename, nameField = NameField(text = c.file.name)) }
+                _state.update { it.copy(dialog = DetailDialog.Rename, nameField = NameField.forFile(c.file.name)) }
             }
-            is DetailAction.NameChanged -> _state.update { it.copy(nameField = NameField(text = action.text, error = validateName(action.text, emptyList()))) }
+            is DetailAction.NameChanged -> _state.update { it.copy(nameField = it.nameField.typed(action.text, emptyList())) }
             DetailAction.SubmitName -> submitName()
             DetailAction.StartMove -> startPicker(FolderPickerPurpose.Move)
             DetailAction.StartCopy -> startPicker(FolderPickerPurpose.Copy)
@@ -223,16 +222,15 @@ class FileDetailViewModel(
 
     private fun submitName() {
         val file = current?.file ?: return
-        val field = _state.value.nameField
-        if (field.submitting) return
-        val error = validateName(field.text, emptyList())
-        if (error != null) {
-            _state.update { it.copy(nameField = field.copy(error = error)) }
+        if (_state.value.nameField.submitting) return
+        val field = _state.value.nameField.let { it.typed(it.text, emptyList()) }
+        if (field.error != null) {
+            _state.update { it.copy(nameField = field) }
             return
         }
         _state.update { it.copy(nameField = field.copy(submitting = true)) }
         viewModelScope.launch {
-            val name = field.text.trim()
+            val name = field.fullName
             when (val r = repository.rename(ItemRef.File(file.id), name)) {
                 is DataResult.Success -> {
                     _state.update { it.copy(dialog = null, nameField = NameField()) }

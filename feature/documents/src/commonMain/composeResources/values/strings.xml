@@ -69,7 +69,7 @@
     <string name="docs_rename_title">Rename</string>
     <string name="docs_rename_save">Save</string>
     <string name="docs_name_label">Name</string>
-    <string name="docs_name_hint">Folder name</string>
+    <string name="docs_name_hint">Enter a name</string>
     <string name="docs_name_empty">Enter a name</string>
     <string name="docs_name_too_long">Use 120 characters or fewer</string>
     <string name="docs_name_invalid">A name can’t contain / \\ : * ? " &lt; &gt; |</string>

@@ -62,6 +62,7 @@ import com.edmsplus.mobile.feature.documents.resources.docs_sort_descending
 import com.edmsplus.mobile.feature.documents.resources.docs_sort_direction
 import com.edmsplus.mobile.feature.documents.resources.docs_sort_name
 import com.edmsplus.mobile.feature.documents.resources.docs_sort_size
+import com.edmsplus.mobile.feature.documents.support.extensionLabel
 import com.edmsplus.mobile.feature.documents.support.label
 import com.edmsplus.mobile.feature.documents.support.message
 import org.jetbrains.compose.resources.pluralStringResource
@@ -87,7 +88,7 @@ internal fun BrowseDialogs(state: BrowseUiState, onAction: (BrowseAction) -> Uni
             title = stringResource(Res.string.docs_rename_title),
             actionLabel = stringResource(Res.string.docs_rename_save),
             field = state.nameField,
-            unchanged = state.nameField.text.trim() == dialog.originalName,
+            unchanged = state.nameField.fullName == dialog.originalName,
             onChange = { onAction(BrowseAction.NameChanged(it)) },
             onSubmit = { onAction(BrowseAction.SubmitName) },
             onDismiss = dismiss,
@@ -180,6 +181,7 @@ internal fun NameSheet(
             label = stringResource(Res.string.docs_name_label),
             placeholder = stringResource(Res.string.docs_name_hint),
             error = errorText,
+            trailing = extensionLabel(field.extension),
             enabled = !field.submitting,
             focusRequester = requester,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

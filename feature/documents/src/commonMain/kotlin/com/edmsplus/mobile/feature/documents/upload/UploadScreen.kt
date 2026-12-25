@@ -74,6 +74,7 @@ import com.edmsplus.mobile.feature.documents.resources.docs_upload_uploaded
 import com.edmsplus.mobile.feature.documents.resources.docs_uploaded_count
 import com.edmsplus.mobile.feature.documents.support.JobState
 import com.edmsplus.mobile.feature.documents.support.UploadJob
+import com.edmsplus.mobile.feature.documents.support.extensionLabel
 import com.edmsplus.mobile.feature.documents.support.message
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -149,13 +150,14 @@ private fun ReviewList(state: UploadUiState, modifier: Modifier, onAction: (Uplo
         items(state.items, key = { it.key }) { item ->
             EdmsCard(contentPadding = PaddingValues(EdmsTheme.spacing.md)) {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(EdmsTheme.spacing.md)) {
-                    FileIcon(FileKind.fromFileName(item.name).toUi())
+                    FileIcon(FileKind.fromFileName(item.parts.fullName).toUi())
                     Column(Modifier.weight(1f)) {
                         EdmsTextField(
                             value = item.name,
                             onValueChange = { onAction(UploadAction.Rename(item.key, it)) },
                             label = stringResource(Res.string.docs_upload_file_name),
                             error = item.error?.message(),
+                            trailing = extensionLabel(item.extension),
                         )
                         Text(formatFileSize(item.source.sizeBytes), style = EdmsTheme.typography.label, color = EdmsTheme.colors.textMuted)
                     }

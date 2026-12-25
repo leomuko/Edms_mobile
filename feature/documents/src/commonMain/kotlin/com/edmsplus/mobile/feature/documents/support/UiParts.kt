@@ -1,6 +1,8 @@
 package com.edmsplus.mobile.feature.documents.support
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.edmsplus.mobile.core.designsystem.EdmsTheme
 import com.edmsplus.mobile.core.domain.documents.AccessLevel
 import com.edmsplus.mobile.core.domain.documents.FileKind
 import com.edmsplus.mobile.core.domain.documents.NameError
@@ -55,3 +57,8 @@ fun NameError.message(): String = stringResource(
         NameError.DUPLICATE -> Res.string.docs_name_duplicate
     },
 )
+
+/** A fixed extension at the end of a name box, such as ".pdf". Null when the file has none. */
+fun extensionLabel(extension: String): (@Composable () -> Unit)? = extension.takeIf { it.isNotEmpty() }?.let {
+    { Text(".$it", style = EdmsTheme.typography.body, color = EdmsTheme.colors.textMuted) }
+}

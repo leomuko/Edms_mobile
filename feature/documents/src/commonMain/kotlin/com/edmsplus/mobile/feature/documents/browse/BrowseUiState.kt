@@ -7,6 +7,7 @@ import com.edmsplus.mobile.core.domain.FileId
 import com.edmsplus.mobile.core.domain.FolderId
 import com.edmsplus.mobile.core.domain.documents.DestinationCheck
 import com.edmsplus.mobile.core.domain.documents.FileItem
+import com.edmsplus.mobile.core.domain.documents.FileNameParts
 import com.edmsplus.mobile.core.domain.documents.Folder
 import com.edmsplus.mobile.core.domain.documents.FolderContent
 import com.edmsplus.mobile.core.domain.documents.ItemFilter
@@ -19,11 +20,24 @@ import com.edmsplus.mobile.core.domain.profile.DocumentsLayout
 /** The name box of the New folder and Rename sheets. The error shows once the user has typed. */
 data class NameField(
     val text: String = "",
+    /** A file's extension, shown but not editable. Empty for folders. */
+    val extension: String = "",
     val error: NameError? = null,
     /** A message from the repository, for example when someone else just used the name. */
     val serverError: String? = null,
     val submitting: Boolean = false,
-)
+) {
+    val fullName: String get() = FileNameParts(text, extension).fullName
+
+    /** What the box holds after typing [text]. */
+    fun typed(text: String, siblings: Collection<String>): NameField =
+        NameField(text, extension, FileNameParts(text, extension).validate(siblings))
+
+    companion object {
+        /** Rename starts from the current name. ASSUMPTION(api): rename takes the whole name, extension included. */
+        fun forFile(name: String): NameField = FileNameParts.of(name).let { NameField(it.base, it.extension) }
+    }
+}
 
 sealed interface BrowseDialog {
     data object Add : BrowseDialog

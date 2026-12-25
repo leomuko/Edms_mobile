@@ -57,6 +57,7 @@ import com.edmsplus.mobile.feature.documents.resources.docs_scan_title
 import com.edmsplus.mobile.feature.documents.resources.docs_scan_unavailable_message
 import com.edmsplus.mobile.feature.documents.resources.docs_scan_unavailable_title
 import com.edmsplus.mobile.feature.documents.resources.docs_scan_upload
+import com.edmsplus.mobile.feature.documents.support.extensionLabel
 import com.edmsplus.mobile.feature.documents.support.message
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -94,7 +95,7 @@ fun ScanScreen(state: ScanUiState, onAction: (ScanAction) -> Unit) {
 private fun ReviewPages(state: ScanUiState, modifier: Modifier, onAction: (ScanAction) -> Unit) {
     LazyColumn(modifier, contentPadding = PaddingValues(EdmsTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(EdmsTheme.spacing.md)) {
         item(key = "name") {
-            EdmsTextField(state.name, { onAction(ScanAction.NameChanged(it)) }, Modifier.fillMaxWidth(), label = stringResource(Res.string.docs_scan_name), error = state.nameError?.message())
+            EdmsTextField(state.name, { onAction(ScanAction.NameChanged(it)) }, Modifier.fillMaxWidth(), label = stringResource(Res.string.docs_scan_name), error = state.nameError?.message(), trailing = extensionLabel("pdf"))
         }
         state.problem?.let { problem ->
             item(key = "problem") {

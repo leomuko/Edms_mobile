@@ -7,12 +7,14 @@ import com.edmsplus.mobile.core.common.LoadState
 import com.edmsplus.mobile.core.domain.FolderId
 import com.edmsplus.mobile.core.domain.documents.DestinationCheck
 import com.edmsplus.mobile.core.domain.documents.DocumentsRepository
+import com.edmsplus.mobile.core.domain.documents.FileNameParts
 import com.edmsplus.mobile.core.domain.documents.NameError
 import com.edmsplus.mobile.core.navigation.FolderPicked
 import com.edmsplus.mobile.core.navigation.FolderPicker
 import com.edmsplus.mobile.core.navigation.FolderPickerPurpose
 import com.edmsplus.mobile.core.navigation.NavResults
 import com.edmsplus.mobile.core.navigation.ScanDocument
+import com.edmsplus.mobile.core.platform.FileNames
 import com.edmsplus.mobile.feature.documents.support.JobState
 import com.edmsplus.mobile.feature.documents.support.PickedSourceHolder
 import com.edmsplus.mobile.feature.documents.support.UploadJob
@@ -20,7 +22,6 @@ import com.edmsplus.mobile.feature.documents.support.UploadManager
 import com.edmsplus.mobile.feature.documents.support.UploadSource
 import com.edmsplus.mobile.feature.documents.support.toFolderId
 import com.edmsplus.mobile.feature.documents.support.toKeyArg
-import com.edmsplus.mobile.feature.documents.support.validateName
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.channels.Channel
@@ -33,7 +34,19 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class ReviewItem(val key: Int, val source: UploadSource, val name: String, val error: NameError?)
+/** [name] is what the user may change; the [extension] stays with the file. */
+data class ReviewItem(val key: Int, val source: UploadSource, val name: String, val extension: String, val error: NameError? = null) {
+    val parts: FileNameParts get() = FileNameParts(name, extension)
+
+    companion object {
+        /** A picked file without an extension gets the one of its type, so it can still be opened later. */
+        fun of(key: Int, source: UploadSource): ReviewItem {
+            val parts = FileNameParts.of(source.name)
+            val extension = parts.extension.ifEmpty { FileNames.extensionForMimeType(source.mimeType).orEmpty() }
+            return ReviewItem(key, source, parts.base, extension)
+        }
+    }
+}
 
 data class Destination(val id: FolderId, val name: String?, val canUpload: Boolean)
 
@@ -153,9 +166,7 @@ class UploadViewModel(
     private fun takeHandedOver() {
         val sources = holder.take() ?: return
         _state.update { s ->
-            val added = sources.map { source ->
-                ReviewItem(nextKey++, source, source.name, null)
-            }
+            val added = sources.map { ReviewItem.of(nextKey++, it) }
             val all = (s.items + added).let(::revalidate)
             s.copy(items = all, phase = UploadPhase.Review)
         }
@@ -182,8 +193,8 @@ class UploadViewModel(
 
     /** A name must be valid and different from the others in this batch. The server renames clashes with existing files. */
     private fun revalidate(items: List<ReviewItem>): List<ReviewItem> = items.map { item ->
-        val others = items.filter { it.key != item.key }.map { it.name }
-        item.copy(error = validateName(item.name, others))
+        val others = items.filter { it.key != item.key }.map { it.parts.fullName }
+        item.copy(error = item.parts.validate(others))
     }
 
     private fun changeDestination() {
@@ -210,7 +221,7 @@ class UploadViewModel(
         val s = _state.value
         if (s.phase != UploadPhase.Review || !s.canStart) return
         val sources = s.items.map { item ->
-            UploadSource(item.name.trim(), item.source.sizeBytes, item.source.mimeType) { item.source.read() }
+            UploadSource(item.parts.fullName, item.source.sizeBytes, item.source.mimeType) { item.source.read() }
         }
         val ids = manager.enqueue(sources, s.destination.id)
         // Phase and jobs change together: a Progress phase with no jobs would read as "all done".
