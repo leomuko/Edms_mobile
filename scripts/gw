@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Gradle wrapper with JDK 17 and an Android SDK, serialised across callers.
+# Usage: scripts/gw <gradle args>      e.g. scripts/gw :core:common:testAndroidHostTest
+# Only one build runs at a time; others wait. The lock is released when the holder exits or dies.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export JAVA_HOME="${EDMS_JAVA_HOME:-/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home}"
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+LOCK="$ROOT/.gradle/gw.lock"
+mkdir -p "$ROOT/.gradle"
+cd "$ROOT"
+
+if ! /usr/bin/lockf -s -t 0 "$LOCK" true 2>/dev/null; then
+  echo "gw: another Gradle build is running, waiting for it to finish..." >&2
+fi
+exec /usr/bin/lockf -k "$LOCK" ./gradlew "$@"

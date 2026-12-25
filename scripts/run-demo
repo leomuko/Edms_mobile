@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Build the demo debug app, install it on the running emulator (starting one if needed) and launch it.
+# Usage: scripts/run-demo
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_env.sh"
+
+"$ROOT/scripts/emulator"
+"$ROOT/scripts/gw" :androidApp:assembleDemoDebug
+APK="$(ls -t "$ROOT"/androidApp/build/outputs/apk/demo/debug/*.apk | head -1)"
+"$ADB" install -r "$APK" >/dev/null
+"$ADB" shell am force-stop "$APP_ID"
+"$ADB" shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 2
+echo "run-demo: launched $APP_ID"

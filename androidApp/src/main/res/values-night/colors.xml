@@ -1,0 +1,4 @@
+<resources>
+    <!-- Brand navy, so a dark launch does not flash white. -->
+    <color name="edms_splash_background">#080F20</color>
+</resources>

@@ -1,0 +1,118 @@
+<resources>
+    <!-- Sign in -->
+    <string name="auth_demo_banner">Demo build. Nothing you type is sent anywhere.</string>
+    <string name="auth_welcome_back">Welcome back</string>
+    <string name="auth_welcome_back_message">Sign in to your EDMS+ account.</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_keep_signed_in">Keep me signed in</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_or">or</string>
+    <string name="auth_sign_in_google">Continue with Google</string>
+    <string name="auth_sign_in_microsoft">Continue with Microsoft</string>
+    <string name="auth_new_here">New to EDMS+?</string>
+    <string name="auth_create_account">Create account</string>
+    <string name="auth_terms">By continuing you agree to the Terms of Use and the Privacy Policy.</string>
+    <string name="auth_error_bad_credentials">Email or password is incorrect</string>
+    <string name="auth_error_offline">You’re offline. Check your connection and try again.</string>
+    <string name="auth_error_generic">Something went wrong. Please try again.</string>
+    <string name="auth_error_email_required">Enter your email</string>
+    <string name="auth_error_email_invalid">Enter a valid email address</string>
+    <string name="auth_error_password_required">Enter your password</string>
+
+    <!-- Create account -->
+    <string name="auth_title_create_account">Create account</string>
+    <string name="auth_register_title">Create your account</string>
+    <string name="auth_register_message">We’ll email you a link to confirm your address.</string>
+    <string name="auth_full_name">Full name</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_rule_length">At least 8 characters</string>
+    <string name="auth_rule_number">Contains a number</string>
+    <string name="auth_rule_letter">Contains a letter</string>
+    <string name="auth_error_password_rules">Choose a password that meets these rules</string>
+    <string name="auth_rule_met">Done</string>
+    <string name="auth_rule_unmet">Not yet</string>
+    <string name="auth_error_name_required">Enter your full name</string>
+    <string name="auth_error_confirm_required">Enter your password again</string>
+    <string name="auth_error_confirm_mismatch">The passwords don’t match</string>
+
+    <!-- Forgot password and check email -->
+    <string name="auth_forgot_title">Reset your password</string>
+    <string name="auth_forgot_message">Enter your email and we’ll send you a link to choose a new password.</string>
+    <string name="auth_send_reset_link">Send reset link</string>
+    <string name="auth_check_email_title">Check your email</string>
+    <string name="auth_check_email_registration">We sent a confirmation link to %1$s. Open it to finish creating your account.</string>
+    <string name="auth_check_email_reset">If there is an account for %1$s, we sent a link to reset the password.</string>
+    <string name="auth_resend">Resend email</string>
+    <string name="auth_resend_in">Resend in %1$d s</string>
+    <string name="auth_resent">Email sent again</string>
+    <string name="auth_resend_failed">Couldn’t send the email. Try again.</string>
+    <string name="auth_back_to_sign_in">Back to sign in</string>
+
+    <!-- Select workspace -->
+    <string name="auth_workspace_title">Choose an organization</string>
+    <string name="auth_workspace_subtitle">Pick where you want to work</string>
+    <string name="auth_sign_out">Sign out</string>
+    <string name="auth_tab_organizations">Organizations</string>
+    <string name="auth_tab_invitations">Invitations</string>
+    <string name="auth_tab_requests">My requests</string>
+    <string name="auth_tab_join">Join</string>
+    <string name="auth_create_organization">Create organization</string>
+    <string name="auth_create_organization_hint">Start a new space for your team</string>
+    <string name="auth_create_organization_action">Create</string>
+    <string name="auth_organization_name">Organization name</string>
+    <string name="auth_error_organization_name_required">Enter a name for the organization</string>
+    <string name="auth_error_name_short">Use at least 2 characters</string>
+    <string name="auth_error_name_long">Use 80 characters or fewer</string>
+    <string name="auth_role_admin">Admin</string>
+    <string name="auth_role_member">Member</string>
+    <string name="auth_current">Current</string>
+    <string name="auth_opening">Opening…</string>
+    <plurals name="auth_member_count">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <string name="auth_organization_id">Organization ID %1$s</string>
+    <string name="auth_orgs_empty_title">No organizations yet</string>
+    <string name="auth_orgs_empty_message">Accept an invitation, join with an organization ID, or create your own.</string>
+    <string name="auth_invitations_empty_title">No invitations</string>
+    <string name="auth_invitations_empty_message">Invitations to join an organization will appear here.</string>
+    <string name="auth_invited_by">Invited by %1$s · %2$s</string>
+    <string name="auth_accept">Accept</string>
+    <string name="auth_decline">Decline</string>
+    <string name="auth_decline_title">Decline invitation to %1$s?</string>
+    <string name="auth_decline_message">The invitation will be removed. Ask the sender to invite you again if you change your mind.</string>
+    <string name="auth_requests_empty_title">No requests</string>
+    <string name="auth_requests_empty_message">Requests to join an organization will appear here.</string>
+    <string name="auth_request_sent">Sent %1$s</string>
+    <string name="auth_status_pending">Pending</string>
+    <string name="auth_status_approved">Approved</string>
+    <string name="auth_status_rejected">Declined</string>
+    <string name="auth_status_cancelled">Cancelled</string>
+    <string name="auth_cancel_request">Cancel request</string>
+    <string name="auth_join_id_label">Organization ID</string>
+    <string name="auth_join_id_helper">Ask an administrator of the organization for its ID.</string>
+    <string name="auth_join_message_label">Message (optional)</string>
+    <string name="auth_join_message_placeholder">Say who you are and why you’re joining</string>
+    <string name="auth_send_request">Send request</string>
+    <string name="auth_error_join_id_required">Enter the organization ID</string>
+    <string name="auth_error_join_not_found">We couldn’t find an organization with that ID</string>
+    <string name="auth_error_join_member">You’re already a member of this organization</string>
+    <string name="auth_error_join_already">You already have a request for this organization</string>
+    <string name="auth_msg_joined">Joined %1$s</string>
+    <string name="auth_msg_declined">Declined the invitation to %1$s</string>
+    <string name="auth_msg_created">Created %1$s</string>
+    <string name="auth_msg_request_sent">Request sent</string>
+    <string name="auth_msg_request_cancelled">Request cancelled</string>
+
+    <!-- App lock -->
+    <string name="auth_lock_title">EDMS+ is locked</string>
+    <string name="auth_lock_message">Unlock to continue where you left off.</string>
+    <string name="auth_unlock">Unlock</string>
+    <string name="auth_unlock_prompt_title">Unlock EDMS+</string>
+    <string name="auth_unlock_failed">Couldn’t unlock. Try again or sign in with your password.</string>
+    <string name="auth_unlock_locked_out">Too many attempts. Wait a moment, or sign in with your password.</string>
+    <string name="auth_unlock_unavailable">Biometric unlock isn’t available on this device.</string>
+    <string name="auth_lock_sign_in_with_password">Sign in with password</string>
+</resources>
